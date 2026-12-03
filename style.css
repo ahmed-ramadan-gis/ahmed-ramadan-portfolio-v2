@@ -282,12 +282,13 @@ footer{border-top:1px solid var(--line);padding:var(--s-600) 0}
 .hero-side{position:relative}
 .hero-art{position:absolute;inset-inline-start:-34%;bottom:-16%;width:70%;pointer-events:none;z-index:2}
 .hero-art-svg{display:block;width:100%;height:auto;pointer-events:none}
-html.mo .hero-art .lo{animation:art-settle .6s var(--ease) 2.4s both}
-html.mo .hero-art .li{animation:art-rise .6s var(--ease) calc(var(--i)*.6s) both}
+html.mo .hero-art .lo{animation:art-settle .6s var(--ease) 2.4s both;animation-play-state:paused}
+html.mo .hero-art.play .lo,html.mo .hero-art.play .li{animation-play-state:running}
+html.mo .hero-art .li{animation:art-rise .6s var(--ease) calc(var(--i)*.6s) both;animation-play-state:paused}
 @keyframes art-settle{from{transform:translateY(var(--sp))}to{transform:none}}
 @keyframes art-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero-art .hv{transition:transform .4s var(--ease)}
 [dir="rtl"] .hero-art{inset-inline-start:-6%;width:58%}
 @media(hover:hover){html.mo .hero-side:hover .hv{transform:translateY(calc(var(--k)*-7px))}}
-@media(max-width:900px){[dir="rtl"] .hero-art{width:min(88%,340px)}.hero-art{position:static;width:min(88%,340px);margin:var(--s-300) auto 0}}
+@media(max-width:900px){.hero-side{display:flex;flex-direction:column}[dir="rtl"] .hero-art{width:min(88%,340px)}.hero-art{order:-1;position:static;width:min(88%,340px);margin:var(--s-400) auto var(--s-400)}}
 @media(prefers-reduced-motion:reduce){html .hero-art .lo,html .hero-art .li{animation:none !important}.hero-art .hv{transition:none;transform:none !important}.card,.card::after{transition:none}.card:hover{transform:none}.ba-top{transition:none}}

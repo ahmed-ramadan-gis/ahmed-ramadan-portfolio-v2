@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="en" href="https://ahmed-ramadan-gis.github.io/ahmed-ramadan-portfolio-v2/">
 <link rel="alternate" hreflang="ar" href="https://ahmed-ramadan-gis.github.io/ahmed-ramadan-portfolio-v2/ar.html">
 <link rel="alternate" hreflang="x-default" href="https://ahmed-ramadan-gis.github.io/ahmed-ramadan-portfolio-v2/">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip body-5" href="#main">تجاوز إلى المحتوى</a>
@@ -335,7 +335,7 @@
   <div class="wrap foot caption-2">
     <span>&copy; <span id="year">2026</span> أحمد رمضان، القاهرة، مصر.</span>
     <span>لا ملفات تعريف ارتباط ولا تتبع على هذه الصفحة.</span>
-    <button type="button" class="motion-toggle" id="motion-toggle" data-on="الحركة: تشغيل" data-off="الحركة: إيقاف" aria-pressed="true">الحركة: تشغيل</button>
+    <button type="button" class="motion-toggle" id="motion-toggle" data-sys="الحركة متوقفة: وضع تقليل الحركة مفعّل في إعدادات جهازك" data-on="الحركة: تشغيل" data-off="الحركة: إيقاف" aria-pressed="true">الحركة: تشغيل</button>
     <a href="#top">إلى أعلى</a>
   </div>
 </footer>
@@ -408,11 +408,23 @@
     map.forEach(function(o){ nio.observe(o.sec); });
   }
 
+  /* hero layers: start when the art is on screen (matters on phones, where it sits under the text) */
+  var art = document.querySelector('.hero-art');
+  if (art) {
+    if (!('IntersectionObserver' in window)) { art.classList.add('play'); }
+    else {
+      var aio = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting) { art.classList.add('play'); aio.disconnect(); } });
+      }, { threshold: 0.6 });
+      aio.observe(art);
+    }
+  }
+
   /* motion toggle */
   var de = document.documentElement, mbtn = document.getElementById('motion-toggle');
   function paintMotion(){
     var on = de.classList.contains('mo');
-    mbtn.textContent = on ? mbtn.getAttribute('data-on') : mbtn.getAttribute('data-off');
+    mbtn.textContent = reduce ? mbtn.getAttribute('data-sys') : (on ? mbtn.getAttribute('data-on') : mbtn.getAttribute('data-off'));
     mbtn.setAttribute('aria-pressed', String(on));
   }
   if (mbtn) {
