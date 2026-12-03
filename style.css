@@ -99,8 +99,9 @@ p{text-wrap:pretty}
 .section.alt{background:var(--surface-1)}
 .section-head{display:grid;gap:var(--s-200);max-width:680px;margin-bottom:var(--s-700)}
 .section-head p{color:var(--muted)}
-.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.reveal{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.mo .reveal{opacity:0;transform:translateY(16px)}
+.mo .reveal.in{opacity:1;transform:none}
 /* tagline reveal */
 .tagline{padding:var(--s-900) 0;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tagline p{max-width:680px;color:#FFFFFF}
@@ -254,3 +255,39 @@ footer{border-top:1px solid var(--line);padding:var(--s-600) 0}
 .card picture img{width:100%;height:auto;aspect-ratio:1000/706;object-fit:cover;object-position:top}
 .featured picture img{width:100%;height:auto;aspect-ratio:1000/706;object-fit:cover;border:1px solid var(--line);filter:grayscale(.35)}
 [dir="rtl"] .pfacts dt{letter-spacing:0}
+
+/* ---- v8: motion, hover, slider, hero layers ---- */
+.card{position:relative;isolation:isolate;overflow:visible}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 14px 32px rgba(0,0,0,.55);opacity:0;transition:opacity .3s var(--ease);pointer-events:none;z-index:-1}
+.card>picture,.card>.ba{border-radius:var(--r-xl) var(--r-xl) 0 0;overflow:hidden}
+@media(hover:hover){.card:hover,.card.reveal.in:hover{transform:translateY(-4px)}.card:hover::after{opacity:1}}
+.card.reveal{transition:opacity .35s var(--ease),transform .3s var(--ease),border-color .3s var(--ease)}
+.motion-toggle{font:inherit;color:var(--muted);background:none;border:1px solid var(--line);border-radius:var(--r-full);padding:var(--s-25) var(--s-100);cursor:pointer}
+.motion-toggle:hover{color:var(--text)}
+.motion-toggle:focus-visible,.ba:focus-within{outline:2px solid #fff;outline-offset:2px}
+.motion-toggle:disabled{cursor:default;opacity:.7}
+.ba{position:relative;display:grid;gap:2px;direction:ltr}
+.card .ba img{display:block;width:100%;height:auto;aspect-ratio:484/470;object-fit:cover}
+.ba-top{display:block}
+.ba-tag,.ba-handle,.ba-range{display:none}
+.ba-on{display:block;aspect-ratio:484/470;touch-action:pan-y}
+.ba-on picture,.ba-on .ba-top{position:absolute;inset:0;display:block}
+.card .ba-on img{height:100%;aspect-ratio:auto}
+.ba-on .ba-top{clip-path:inset(0 0 0 var(--p,50%))}
+.ba-on .ba-tag{display:block;position:absolute;bottom:var(--s-75);padding:2px var(--s-75);border-radius:var(--r-full);background:rgba(0,0,0,.78);color:#fff;font-size:12px;line-height:18px;pointer-events:none}
+.ba-l{left:var(--s-75)}.ba-r{right:var(--s-75)}
+.ba-on .ba-handle{display:block;position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba-on .ba-handle::after{content:"\2194";position:absolute;top:50%;left:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#fff;color:#000;font-size:18px;line-height:32px;text-align:center}
+.ba-on .ba-range{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.hero-side{position:relative}
+.hero-art{position:absolute;inset-inline-start:-34%;bottom:-16%;width:70%;pointer-events:none;z-index:2}
+.hero-art-svg{display:block;width:100%;height:auto;pointer-events:none}
+html.mo .hero-art .lo{animation:art-settle .6s var(--ease) 2.4s both}
+html.mo .hero-art .li{animation:art-rise .6s var(--ease) calc(var(--i)*.6s) both}
+@keyframes art-settle{from{transform:translateY(var(--sp))}to{transform:none}}
+@keyframes art-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-art .hv{transition:transform .4s var(--ease)}
+[dir="rtl"] .hero-art{inset-inline-start:-6%;width:58%}
+@media(hover:hover){html.mo .hero-side:hover .hv{transform:translateY(calc(var(--k)*-7px))}}
+@media(max-width:900px){[dir="rtl"] .hero-art{width:min(88%,340px)}.hero-art{position:static;width:min(88%,340px);margin:var(--s-300) auto 0}}
+@media(prefers-reduced-motion:reduce){html .hero-art .lo,html .hero-art .li{animation:none !important}.hero-art .hv{transition:none;transform:none !important}.card,.card::after{transition:none}.card:hover{transform:none}.ba-top{transition:none}}
